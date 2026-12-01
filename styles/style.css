@@ -40,7 +40,6 @@
   border-inline-start-width: 1px;
 }
 
-/* Шапка */
 .header {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -104,7 +103,6 @@
   font-size: inherit;
 }
 
-/* Плашка с фоном и цветом текста для схожих элементов */
 .title-decor {
   color: var(--decor-text-color);
   background-color: var(--accent-color);
@@ -268,7 +266,6 @@
   grid-column: 1 / -1;
   }
 
-  /* 2. ИСПРАВЛЕНИЕ НАЕЗЖАНИЯ ТЕКСТА: Жестко ставим контент во 2-ю колонку */
   .main__section_type_reasons .main__section-content,
   .main__section_type_tips .main__section-content {
     grid-column: 2;
