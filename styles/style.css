@@ -2,4 +2,179 @@
 
 .page {
   /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-color: var(--page-background-color);
+  background-image: var(--page-background-image);
+  background-position: center;
+  background-attachment: fixed;
+  background-size: cover;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--text-color);
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: "";
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  border: 0 solid var(--accent-color);
+}
+
+.decorated-zone::before {
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  border-block-start-width: 1px;
+  border-inline-end-width: 1px;
+}
+
+.decorated-zone::after {
+  inset-block-end: 10px;
+  inset-inline-start: 10px;
+  border-block-end-width: 1px;
+  border-inline-start-width: 1px;
+}
+
+/* Шапка */
+.header {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  block-size: 100vh;
+  min-block-size: 668px;
+  padding: 75px 10px 66px;
+}
+
+.header__theme-menu {
+  justify-self: end;
+}
+
+.header__title {
+  align-self: center;
+  color: var(--title-color);
+  font-weight: 700;
+  font-size: var(--header-title-font-size);
+  line-height: 0.83;
+  text-shadow: 4px 4px 0 var(--accent-color);
+}
+
+.header__subtitle {
+  font-weight: 700;
+}
+
+.header__rec {
+  position: absolute;
+  inset-block-start: 11px;
+  inset-inline-end: 19px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent-color);
+}
+
+.header__rec::after {
+  content: "";
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 4px 2px var(--accent-color);
+}
+
+/* Основной контент */
+.main {
+  display: grid;
+  gap: var(--gap-large);
+  padding-block: var(--gap-large);
+}
+
+.main__section {
+  display: grid;
+  gap: var(--gap-medium);
+  padding-inline: var(--page-padding-inline);
+}
+
+.main__section-title {
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: inherit;
+}
+
+/* Плашка с фоном и цветом текста для схожих элементов */
+.title-decor {
+  color: var(--decor-text-color);
+  background-color: var(--accent-color);
+}
+
+.main__section-content {
+  display: grid;
+  gap: var(--gap-medium);
+}
+
+.main__section-subtitle {
+  font-weight: 700;
+  font-size: inherit;
+}
+
+.card {
+  display: grid;
+  gap: var(--gap-small);
+}
+
+.card__title {
+  font-weight: 700;
+  font-size: inherit;
+}
+
+.card__title_weight_regular {
+  font-weight: 400;
+}
+
+.card__link {
+  border-block-end: 1px solid transparent;
+  text-shadow: 2px 2px 0 var(--accent-color);
+  text-decoration: none;
+}
+
+.card__link:hover {
+  border-block-end-color: currentColor;
+}
+
+.card__link:focus {
+  outline: none;
+}
+
+.card__link:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.main__section_type_gallery {
+  gap: var(--gap-small);
+}
+
+.main__gallery-image {
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+  block-size: 100vh;
+  min-block-size: 667px;
+  padding: 10px;
+}
+
+.footer__title {
+  align-self: center;
+  color: var(--title-color);
+  font-weight: 700;
+  font-size: var(--header-title-font-size);
+  line-height: 0.83;
+  text-shadow: 2px 2px 0 var(--accent-color);
 }
